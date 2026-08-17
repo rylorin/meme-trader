@@ -133,3 +133,5 @@ dist
 build/
 config/local*
 docker-env-file
+/backup/**
+stack.yaml

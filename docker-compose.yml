@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   bot:
     image: rylorin/meme-trader:dev
@@ -8,6 +6,7 @@ services:
       KUCOINAPI_AUTH_SECRET: ${KUCOINAPI_AUTH_SECRET}
       KUCOINAPI_AUTH_PASS: ${KUCOINAPI_AUTH_PASS}
       TELEGRAM_API_KEY: ${TELEGRAM_API_KEY}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
     restart: unless-stopped
     networks:
       - default
@@ -18,16 +17,12 @@ services:
           - node.role == manager
       replicas: 1
     configs:
-      - source: meme-trader-local.json
+      - source: meme-trader-local.json_2
         target: /root/config/local.json
-      - source: meme-trader-production.json
-        target: /root/config/production.json
 
 networks:
   default:
 
 configs:
-  meme-trader-production.json:
-    external: true
-  meme-trader-local.json:
+  meme-trader-local.json_2:
     external: true

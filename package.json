@@ -48,6 +48,6 @@
     "typescript-eslint": "^7.5.0"
   },
   "engines": {
-    "node": "^20.11.1"
+    "node": ">=22.22.3"
   }
 }
